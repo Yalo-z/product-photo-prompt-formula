@@ -30,6 +30,7 @@ def main() -> None:
     assert words < 120, f"entry must be under 120 words, got {words}"
     for slot in ("[PRODUCT]", "[SURFACE]", "[BACKGROUND]", "[ANGLE]", "[LENS]", "[LIGHTING]"):
         assert slot in FORMULA, f"formula is missing slot {slot}"
+    assert "[" not in EXAMPLE and "]" not in EXAMPLE, "example must be fully filled in"
 
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
